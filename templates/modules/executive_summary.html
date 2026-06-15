@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Module 1 — Executive Summary{% endblock %}
+{% block page_title %}Module 1: Executive Summary{% endblock %}
+{% block page_subtitle %}ShopMind AI — Problem, Solution & Target Users{% endblock %}
+
+{% block content %}
+<div id="moduleContent">
+  <div style="text-align:center;padding:40px;color:#6B7280;">Loading module data...</div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+async function loadModule() {
+  const res = await fetch('/api/module/1/data');
+  const d = await res.json();
+  
+  document.getElementById('moduleContent').innerHTML = `
+    <!-- Section Banner -->
+    <div style="background:linear-gradient(135deg,#4F46E5,#818CF8);border-radius:14px;padding:28px 32px;color:#fff;margin-bottom:28px;">
+      <div style="font-size:0.7rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.7;margin-bottom:6px;">Module 1 / 5</div>
+      <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:4px;">${d.company_name}</h2>
+      <p style="opacity:0.85;font-size:1rem;">${d.tagline} — ${d.module}</p>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      ${d.key_metrics.map(m => `
+        <div class="kpi-card">
+          <div class="kpi-value">${m.value}</div>
+          <div class="kpi-label">${m.label}</div>
+          <div class="kpi-desc">${m.desc}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Problem -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">⚠️ ${d.problem.title}</div>
+        <span class="badge badge-red">Pain Points</span>
+      </div>
+      <p style="color:#6B7280;margin-bottom:16px;line-height:1.7;">${d.problem.description}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;">
+        ${d.problem.pain_points.map(p => `
+          <div style="padding:12px 16px;background:#FEF2F2;border-radius:8px;border-left:3px solid #DC2626;font-size:0.875rem;color:#1E1B4B;">
+            ❌ ${p}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- Solution -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">✅ ${d.solution.title}</div>
+        <span class="badge badge-success">AI-Powered</span>
+      </div>
+      <p style="color:#6B7280;margin-bottom:16px;line-height:1.7;">${d.solution.description}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;">
+        ${d.solution.highlights.map(h => `
+          <div style="padding:12px 16px;background:#ECFDF5;border-radius:8px;border-left:3px solid #059669;font-size:0.875rem;color:#1E1B4B;">
+            ✓ ${h}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- Target Users -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">👥 ${d.target_users.title}</div>
+        <span class="badge badge-primary">3 Segments</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr>
+            <th>Customer Segment</th><th>Revenue Range</th><th>Primary Pain Point</th>
+          </tr></thead>
+          <tbody>
+            ${d.target_users.segments.map(s => `
+              <tr>
+                <td><strong>${s.name}</strong></td>
+                <td>${s.revenue}</td>
+                <td>${s.pain}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;">
+      <a href="/" class="btn btn-outline">← Back to Dashboard</a>
+      <a href="/module/2" class="btn btn-primary">Next: AI Solution & Tech Stack →</a>
+    </div>
+  `;
+}
+loadModule();
+</script>
+{% endblock %}

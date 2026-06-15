@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — ShopMind AI{% endblock %}
+{% block page_title %}ShopMind AI — Business Plan Dashboard{% endblock %}
+{% block page_subtitle %}DigiBoost AI-Automator Challenge 2026 · E-Commerce Track{% endblock %}
+
+{% block content %}
+<!-- Hero Banner -->
+<div style="background:linear-gradient(135deg,#1E1B4B,#4F46E5);border-radius:16px;padding:36px 40px;color:#fff;margin-bottom:28px;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:rgba(255,255,255,0.05);border-radius:50%;"></div>
+  <div style="position:absolute;bottom:-60px;right:80px;width:150px;height:150px;background:rgba(255,255,255,0.04);border-radius:50%;"></div>
+  <div style="position:relative;">
+    <div style="font-size:0.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.65;margin-bottom:8px;">DigiBoost LaunchPad 2026 · AI-Automator Challenge</div>
+    <h1 style="font-size:2rem;font-weight:800;margin-bottom:6px;">ShopMind AI</h1>
+    <p style="font-size:1.1rem;opacity:0.8;font-weight:300;margin-bottom:20px;">AI-Powered E-Commerce Automation — Sales · Customer Support · Inventory</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button onclick="openModal()" style="background:#fff;color:#4F46E5;padding:11px 22px;border-radius:8px;font-weight:700;font-size:0.9rem;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;">
+        📄 Generate Business Plan .docx
+      </button>
+      <a href="/module/1" style="background:rgba(255,255,255,0.15);color:#fff;padding:11px 22px;border-radius:8px;font-weight:600;font-size:0.9rem;text-decoration:none;border:1px solid rgba(255,255,255,0.3);">
+        Explore Modules →
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- KPI Row -->
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-value">85%</div><div class="kpi-label">Support Automation</div><div class="kpi-desc">queries resolved by AI</div></div>
+  <div class="kpi-card" style="background:linear-gradient(135deg,#059669,#10B981);"><div class="kpi-value">94%</div><div class="kpi-label">Inventory Accuracy</div><div class="kpi-desc">forecast precision</div></div>
+  <div class="kpi-card" style="background:linear-gradient(135deg,#DC2626,#F87171);"><div class="kpi-value">35%</div><div class="kpi-label">Revenue Uplift</div><div class="kpi-desc">via AI recommendations</div></div>
+  <div class="kpi-card" style="background:linear-gradient(135deg,#D97706,#FBBF24);"><div class="kpi-value">$120K</div><div class="kpi-label">Avg Annual Savings</div><div class="kpi-desc">per merchant</div></div>
+</div>
+
+<!-- Module Cards Grid -->
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:28px;">
+
+  <div class="card" style="border-top:4px solid #4F46E5;">
+    <div class="card-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:#EEF2FF;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">📋</div>
+        <div>
+          <div style="font-size:0.7rem;color:#6B7280;font-weight:600;">MODULE 1</div>
+          <div class="card-title">Executive Summary</div>
+        </div>
+      </div>
+      <span class="badge badge-primary">Core</span>
+    </div>
+    <p style="font-size:0.875rem;color:#6B7280;margin-bottom:16px;">Problem statement, AI solution overview, target users, and key performance highlights.</p>
+    <a href="/module/1" class="btn btn-outline" style="width:100%;justify-content:center;">View Module →</a>
+  </div>
+
+  <div class="card" style="border-top:4px solid #1E1B4B;">
+    <div class="card-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:#EEF2FF;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🤖</div>
+        <div>
+          <div style="font-size:0.7rem;color:#6B7280;font-weight:600;">MODULE 2</div>
+          <div class="card-title">AI Solution & Tech Stack</div>
+        </div>
+      </div>
+      <span class="badge badge-primary">AI</span>
+    </div>
+    <p style="font-size:0.875rem;color:#6B7280;margin-bottom:16px;">Three AI pillars: GPT-4 support, inventory forecasting, and personalized recommendations.</p>
+    <a href="/module/2" class="btn btn-outline" style="width:100%;justify-content:center;">View Module →</a>
+  </div>
+
+  <div class="card" style="border-top:4px solid #059669;">
+    <div class="card-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:#ECFDF5;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">📊</div>
+        <div>
+          <div style="font-size:0.7rem;color:#6B7280;font-weight:600;">MODULE 3</div>
+          <div class="card-title">Market Analysis</div>
+        </div>
+      </div>
+      <span class="badge badge-success">Market</span>
+    </div>
+    <p style="font-size:0.875rem;color:#6B7280;margin-bottom:16px;">$22.6B market opportunity, customer segments, competitive landscape, and TAM/SAM/SOM.</p>
+    <a href="/module/3" class="btn btn-outline" style="width:100%;justify-content:center;">View Module →</a>
+  </div>
+
+  <div class="card" style="border-top:4px solid #7C3AED;">
+    <div class="card-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:#F5F3FF;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🗺️</div>
+        <div>
+          <div style="font-size:0.7rem;color:#6B7280;font-weight:600;">MODULE 4</div>
+          <div class="card-title">Implementation Plan</div>
+        </div>
+      </div>
+      <span class="badge" style="background:#F5F3FF;color:#7C3AED;">Roadmap</span>
+    </div>
+    <p style="font-size:0.875rem;color:#6B7280;margin-bottom:16px;">3-phase 12-month rollout plan with deliverables, team structure, and platform integrations.</p>
+    <a href="/module/4" class="btn btn-outline" style="width:100%;justify-content:center;">View Module →</a>
+  </div>
+
+  <div class="card" style="border-top:4px solid #DC2626;">
+    <div class="card-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:#FEF2F2;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">💰</div>
+        <div>
+          <div style="font-size:0.7rem;color:#6B7280;font-weight:600;">MODULE 5</div>
+          <div class="card-title">Financial Model / ROI</div>
+        </div>
+      </div>
+      <span class="badge badge-red">Finance</span>
+    </div>
+    <p style="font-size:0.875rem;color:#6B7280;margin-bottom:16px;">Pricing tiers, 3-year revenue projections, merchant ROI (1,242%), and seed funding ask.</p>
+    <a href="/module/5" class="btn btn-outline" style="width:100%;justify-content:center;">View Module →</a>
+  </div>
+
+  <div class="card" style="border-top:4px solid #059669;background:linear-gradient(135deg,#ECFDF5,#F0FDF4);">
+    <div class="card-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:#059669;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">📄</div>
+        <div>
+          <div style="font-size:0.7rem;color:#059669;font-weight:600;">FINAL OUTPUT</div>
+          <div class="card-title">Generate Document</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:0.875rem;color:#6B7280;margin-bottom:16px;">Generate the complete competition-ready .docx file with all 5 modules, professional formatting.</p>
+    <button onclick="openModal()" class="btn btn-success" style="width:100%;justify-content:center;">⚡ Generate .docx Now</button>
+  </div>
+
+</div>
+
+<!-- Competition Info -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">📅 Submission Details</div>
+    <span class="badge badge-red">March 23, 2026</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;">
+    <div style="padding:14px;background:#F8FAFC;border-radius:10px;border-left:3px solid #4F46E5;">
+      <div style="font-size:0.7rem;color:#6B7280;font-weight:600;margin-bottom:4px;">DATE</div>
+      <div style="font-weight:700;color:#1E1B4B;">March 23, 2026</div>
+    </div>
+    <div style="padding:14px;background:#F8FAFC;border-radius:10px;border-left:3px solid #059669;">
+      <div style="font-size:0.7rem;color:#6B7280;font-weight:600;margin-bottom:4px;">TIME WINDOW</div>
+      <div style="font-weight:700;color:#1E1B4B;">9:00 AM – 5:00 PM</div>
+    </div>
+    <div style="padding:14px;background:#F8FAFC;border-radius:10px;border-left:3px solid #DC2626;">
+      <div style="font-size:0.7rem;color:#6B7280;font-weight:600;margin-bottom:4px;">FILE FORMAT</div>
+      <div style="font-weight:700;color:#1E1B4B;">YourName_AIChallenge.docx</div>
+    </div>
+    <div style="padding:14px;background:#F8FAFC;border-radius:10px;border-left:3px solid #D97706;">
+      <div style="font-size:0.7rem;color:#6B7280;font-weight:600;margin-bottom:4px;">TRACK</div>
+      <div style="font-weight:700;color:#1E1B4B;">E-Commerce (Sales, Support, Inventory)</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Module 5 — Financial Model / ROI{% endblock %}
+{% block page_title %}Module 5: Financial Model / ROI{% endblock %}
+{% block page_subtitle %}Pricing · Revenue Projections · Merchant ROI · Funding Ask{% endblock %}
+
+{% block content %}
+<div id="moduleContent"><div style="text-align:center;padding:40px;color:#6B7280;">Loading...</div></div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+async function loadModule() {
+  const res = await fetch('/api/module/5/data');
+  const d = await res.json();
+
+  document.getElementById('moduleContent').innerHTML = `
+    <div style="background:linear-gradient(135deg,#DC2626,#F87171);border-radius:14px;padding:28px 32px;color:#fff;margin-bottom:28px;">
+      <div style="font-size:0.7rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.7;margin-bottom:6px;">Module 5 / 5</div>
+      <h2 style="font-size:1.6rem;font-weight:800;">${d.module}</h2>
+    </div>
+
+    <!-- Pricing Tiers -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">💳 Pricing Tiers</div><span class="badge badge-red">SaaS Model</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+        ${d.pricing_tiers.map(t => `
+          <div style="border-radius:12px;background:${t.color};color:#fff;padding:24px;position:relative;${t.popular?'box-shadow:0 0 0 3px #fff,0 0 0 5px '+t.color:''}">
+            ${t.popular?'<div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#fff;color:'+t.color+';font-weight:800;font-size:0.7rem;padding:4px 14px;border-radius:20px;">MOST POPULAR</div>':''}
+            <div style="font-weight:800;font-size:1.1rem;margin-bottom:6px;">${t.name}</div>
+            <div style="font-size:2rem;font-weight:900;margin-bottom:4px;">$${t.price}<span style="font-size:0.9rem;font-weight:400;">/mo</span></div>
+            <div style="font-size:0.75rem;opacity:0.7;margin-bottom:16px;">${t.target}</div>
+            <div style="border-top:1px solid rgba(255,255,255,0.2);padding-top:14px;">
+              ${t.features.map(f => `<div style="font-size:0.82rem;padding:4px 0;opacity:0.9;">✓ ${f}</div>`).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- Revenue Projections -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">📈 3-Year Revenue Projections</div></div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Year</th><th>Customers</th><th>Avg MRR/Customer</th><th>Annual Revenue</th><th>YoY Growth</th></tr></thead>
+          <tbody>
+            ${d.revenue_projections.map((p,i) => `
+              <tr>
+                <td><strong>${p.year}</strong></td>
+                <td>${p.customers.toLocaleString()}</td>
+                <td>$${p.avg_mrr.toLocaleString()}</td>
+                <td><strong style="color:#1E1B4B;">$${p.arr.toLocaleString()}</strong></td>
+                <td><span class="badge ${i===0?'badge-primary':'badge-success'}">${p.growth}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ROI -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">💰 ${d.roi_for_merchant.title}</div></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;">
+        <div>
+          <div style="padding:14px;background:#FEF2F2;border-radius:10px;margin-bottom:12px;">
+            <div style="font-weight:700;color:#DC2626;margin-bottom:4px;">Annual Investment</div>
+            <div style="font-size:0.9rem;color:#1E1B4B;">${d.roi_for_merchant.investment_label}</div>
+          </div>
+          <div style="font-weight:700;color:#1E1B4B;margin-bottom:10px;">Annual Benefits:</div>
+          ${d.roi_for_merchant.benefits.map(b => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#F8FAFC;border-radius:8px;margin-bottom:8px;">
+              <div style="font-size:0.875rem;color:#1E1B4B;">${b.item}</div>
+              <div style="font-weight:700;color:#059669;white-space:nowrap;margin-left:12px;">+$${b.annual_value.toLocaleString()}</div>
+            </div>
+          `).join('')}
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#ECFDF5;border-radius:8px;border:2px solid #059669;margin-top:4px;">
+            <div style="font-weight:700;color:#059669;">Total Annual Benefit</div>
+            <div style="font-weight:800;color:#059669;font-size:1.1rem;">$${d.roi_for_merchant.total_benefit.toLocaleString()}</div>
+          </div>
+        </div>
+        <div style="background:linear-gradient(135deg,#059669,#10B981);border-radius:12px;color:#fff;padding:28px;text-align:center;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-weight:700;opacity:0.9;margin-bottom:8px;">Total ROI</div>
+          <div style="font-size:3rem;font-weight:900;">${d.roi_for_merchant.roi_percentage}</div>
+          <div style="font-size:0.85rem;opacity:0.8;margin-top:8px;">Payback &lt; 1 Month</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cost Structure -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">📊 Year 1 Cost Structure</div></div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Category</th><th>Amount (USD)</th><th>Notes</th></tr></thead>
+          <tbody>
+            ${d.cost_structure.year1.map(c => `
+              <tr style="${c.is_total?'background:#1E1B4B;':''}">
+                <td style="${c.is_total?'color:#fff;font-weight:700;':''}">${c.category}</td>
+                <td style="${c.is_total?'color:#fff;font-weight:700;':''}">$${c.amount.toLocaleString()}</td>
+                <td style="${c.is_total?'color:rgba(255,255,255,0.6);':''}">${c.note}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Funding -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🚀 Seed Funding Ask: ${d.funding_ask.amount}</div>
+        <span class="badge badge-red">Break-even: ${d.break_even.month}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+        ${d.funding_ask.use_of_funds.map((u,i) => {
+          const colors = ['#4F46E5','#059669','#DC2626','#D97706'];
+          return `
+          <div style="border-radius:10px;background:${colors[i]};color:#fff;padding:20px;text-align:center;">
+            <div style="font-size:2rem;font-weight:900;">${u.pct}%</div>
+            <div style="font-weight:700;font-size:0.82rem;margin:6px 0;">${u.category}</div>
+            <div style="font-size:0.78rem;opacity:0.8;">$${u.amount.toLocaleString()}</div>
+          </div>
+        `}).join('')}
+      </div>
+    </div>
+
+    <!-- Generate CTA -->
+    <div style="background:linear-gradient(135deg,#1E1B4B,#4F46E5);border-radius:14px;padding:32px;color:#fff;text-align:center;margin-top:8px;">
+      <div style="font-size:1.4rem;font-weight:800;margin-bottom:8px;">Ready to Submit?</div>
+      <div style="opacity:0.8;margin-bottom:20px;">Generate your competition-ready .docx document now</div>
+      <button onclick="openModal()" style="background:#fff;color:#4F46E5;padding:13px 28px;border-radius:8px;font-weight:700;font-size:0.95rem;border:none;cursor:pointer;">
+        ⚡ Generate .docx Business Plan
+      </button>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;padding-top:20px;">
+      <a href="/module/4" class="btn btn-outline">← Implementation Plan</a>
+      <a href="/" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+  `;
+}
+loadModule();
+</script>
+{% endblock %}

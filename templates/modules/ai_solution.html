@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Module 2 — AI Solution & Tech Stack{% endblock %}
+{% block page_title %}Module 2: AI Solution & Tech Stack{% endblock %}
+{% block page_subtitle %}Three AI Pillars · GPT-4 · Forecasting · Recommendations{% endblock %}
+
+{% block content %}
+<div id="moduleContent"><div style="text-align:center;padding:40px;color:#6B7280;">Loading...</div></div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+async function loadModule() {
+  const res = await fetch('/api/module/2/data');
+  const d = await res.json();
+  const pillarColors = {'#4F46E5':'#EEF2FF','#059669':'#ECFDF5','#DC2626':'#FEF2F2'};
+
+  document.getElementById('moduleContent').innerHTML = `
+    <div style="background:linear-gradient(135deg,#1E1B4B,#4F46E5);border-radius:14px;padding:28px 32px;color:#fff;margin-bottom:28px;">
+      <div style="font-size:0.7rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.7;margin-bottom:6px;">Module 2 / 5</div>
+      <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:6px;">${d.module}</h2>
+      <p style="opacity:0.8;line-height:1.6;">${d.overview}</p>
+    </div>
+
+    <!-- Architecture Flow -->
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-header">
+        <div class="card-title">🔄 System Architecture Flow</div>
+        <span class="badge badge-primary">End-to-End</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        ${d.architecture_flow.map((step, i) => `
+          <div style="flex:1;min-width:140px;text-align:center;padding:16px;background:#F0F4FF;border-radius:10px;position:relative;">
+            <div style="width:32px;height:32px;border-radius:50%;background:#4F46E5;color:#fff;font-weight:800;font-size:0.9rem;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">${step.step}</div>
+            <div style="font-weight:700;font-size:0.85rem;color:#1E1B4B;margin-bottom:4px;">${step.label}</div>
+            <div style="font-size:0.75rem;color:#6B7280;">${step.detail}</div>
+          </div>
+          ${i < d.architecture_flow.length - 1 ? '<div style="color:#4F46E5;font-size:1.2rem;font-weight:700;">→</div>' : ''}
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- Three Pillars -->
+    ${d.pillars.map(p => `
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div style="width:48px;height:48px;border-radius:12px;background:${p.color};display:flex;align-items:center;justify-content:center;font-size:1.4rem;">${p.icon}</div>
+          <div>
+            <div style="font-size:0.7rem;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:1px;">Pillar ${p.id}</div>
+            <div style="font-size:1.05rem;font-weight:700;color:#1E1B4B;">${p.name}</div>
+          </div>
+          <span class="badge" style="margin-left:auto;background:${pillarColors[p.color]||'#EEF2FF'};color:${p.color};">AI Core</span>
+        </div>
+        <p style="color:#6B7280;margin-bottom:20px;line-height:1.7;">${p.description}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div>
+            <div style="font-weight:700;font-size:0.85rem;color:${p.color};margin-bottom:10px;">🛠 Tools & Technologies</div>
+            ${p.tools.map(t => `<div style="padding:7px 12px;background:#F8FAFC;border-radius:6px;font-size:0.85rem;margin-bottom:6px;color:#1E1B4B;">→ ${t}</div>`).join('')}
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:0.85rem;color:#059669;margin-bottom:10px;">📋 Step-by-Step Workflow</div>
+            ${p.steps.map((s,i) => `<div style="padding:7px 12px;background:#ECFDF5;border-radius:6px;font-size:0.85rem;margin-bottom:6px;color:#1E1B4B;">${i+1}. ${s}</div>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('')}
+
+    <!-- Tech Stack Table -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🏗 Complete Technology Stack</div>
+        <span class="badge badge-primary">Infrastructure</span>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Category</th><th>Technologies</th></tr></thead>
+        <tbody>
+          ${[
+            ['AI & Machine Learning','ai_ml','#4F46E5'],
+            ['Backend & APIs','backend','#059669'],
+            ['Databases & Storage','database','#DC2626'],
+            ['Infrastructure','infrastructure','#D97706'],
+            ['3rd Party Integrations','integrations','#7C3AED']
+          ].map(([cat, key, color]) => `
+            <tr>
+              <td><span style="display:inline-block;width:10px;height:10px;background:${color};border-radius:50%;margin-right:8px;"></span><strong>${cat}</strong></td>
+              <td>${d.tech_stack[key].map(t => `<span style="display:inline-block;padding:3px 9px;background:#F0F4FF;border-radius:20px;font-size:0.78rem;color:#4F46E5;margin:2px;">${t}</span>`).join('')}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;padding-top:8px;">
+      <a href="/module/1" class="btn btn-outline">← Executive Summary</a>
+      <a href="/module/3" class="btn btn-primary">Next: Market Analysis →</a>
+    </div>
+  `;
+}
+loadModule();
+</script>
+{% endblock %}

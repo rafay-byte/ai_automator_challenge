@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Module 3 — Market Analysis{% endblock %}
+{% block page_title %}Module 3: Market Analysis{% endblock %}
+{% block page_subtitle %}TAM/SAM/SOM · Customer Segments · Competitive Landscape{% endblock %}
+
+{% block content %}
+<div id="moduleContent"><div style="text-align:center;padding:40px;color:#6B7280;">Loading...</div></div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+async function loadModule() {
+  const res = await fetch('/api/module/3/data');
+  const d = await res.json();
+  const mo = d.market_overview;
+
+  document.getElementById('moduleContent').innerHTML = `
+    <div style="background:linear-gradient(135deg,#059669,#10B981);border-radius:14px;padding:28px 32px;color:#fff;margin-bottom:28px;">
+      <div style="font-size:0.7rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.7;margin-bottom:6px;">Module 3 / 5</div>
+      <h2 style="font-size:1.6rem;font-weight:800;">${d.module}</h2>
+    </div>
+
+    <!-- Market Overview KPIs -->
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);">
+      <div class="kpi-card" style="background:linear-gradient(135deg,#1E1B4B,#4F46E5);">
+        <div class="kpi-value" style="font-size:1.3rem;">${mo.global_ecommerce}</div>
+        <div class="kpi-label">Global E-Commerce</div>
+        <div class="kpi-desc">total market 2024</div>
+      </div>
+      <div class="kpi-card" style="background:linear-gradient(135deg,#059669,#10B981);">
+        <div class="kpi-value" style="font-size:1.1rem;">${mo.ai_ecommerce_market}</div>
+        <div class="kpi-label">AI in E-Commerce</div>
+        <div class="kpi-desc">projected by 2032</div>
+      </div>
+      <div class="kpi-card" style="background:linear-gradient(135deg,#DC2626,#F87171);">
+        <div class="kpi-value">${mo.cagr}</div>
+        <div class="kpi-label">Growth Rate</div>
+        <div class="kpi-desc">compound annual</div>
+      </div>
+      <div class="kpi-card" style="background:linear-gradient(135deg,#D97706,#FBBF24);">
+        <div class="kpi-value" style="font-size:1.1rem;">${mo.sme_count}</div>
+        <div class="kpi-label">SME Stores</div>
+        <div class="kpi-desc">globally (TAM base)</div>
+      </div>
+    </div>
+
+    <!-- TAM SAM SOM -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">📐 Market Size — TAM / SAM / SOM</div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+        ${[['TAM','#4F46E5','Total Addressable Market'],['SAM','#059669','Serviceable Addressable Market'],['SOM','#DC2626','Serviceable Obtainable Market']].map(([key,color,label]) => `
+          <div style="border-radius:12px;background:${color};color:#fff;padding:24px;text-align:center;">
+            <div style="font-size:1rem;font-weight:700;opacity:0.8;margin-bottom:4px;">${key}</div>
+            <div style="font-size:1.8rem;font-weight:800;margin-bottom:4px;">${d.tam_sam_som[key].value}</div>
+            <div style="font-size:0.8rem;opacity:0.8;margin-bottom:8px;">${d.tam_sam_som[key].desc}</div>
+            <div style="font-size:0.72rem;opacity:0.65;border-top:1px solid rgba(255,255,255,0.2);padding-top:8px;">${label}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- Customer Segments -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">👥 Target Customer Segments</div><span class="badge badge-success">3 Segments</span></div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Segment</th><th>Size</th><th>Revenue Range</th><th>Key Pain</th><th>Price/Month</th><th>Priority</th></tr></thead>
+          <tbody>
+            ${d.target_customers.map(s => `
+              <tr>
+                <td><strong>${s.segment}</strong></td>
+                <td>${s.size}</td>
+                <td>${s.revenue_range}</td>
+                <td>${s.pain_points[0]}</td>
+                <td><strong>${s.willingness_to_pay}</strong></td>
+                <td><span class="badge ${s.priority==='High'?'badge-success':s.priority==='Medium'?'badge-primary':'badge-red'}">${s.priority}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Competitors -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">⚔️ Competitive Analysis</div><span class="badge badge-red">Landscape</span></div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Competitor</th><th>Key Strength</th><th>Key Weakness</th><th>Starting Price</th></tr></thead>
+          <tbody>
+            ${d.competitors.map(c => `
+              <tr style="${c.name==='ShopMind AI'?'background:#ECFDF5;':''}">
+                <td><strong style="${c.name==='ShopMind AI'?'color:#059669;':''}">${c.name}${c.name==='ShopMind AI'?' 👑':''}</strong></td>
+                <td>${c.strength}</td>
+                <td>${c.weakness}</td>
+                <td>${c.price}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Why Now -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">⚡ Why Now? Market Timing</div></div>
+      ${d.why_now.map(w => `
+        <div style="padding:12px 16px;background:#F0F4FF;border-radius:8px;border-left:3px solid #4F46E5;margin-bottom:10px;font-size:0.875rem;color:#1E1B4B;">
+          ✓ ${w}
+        </div>
+      `).join('')}
+    </div>
+
+    <div style="display:flex;justify-content:space-between;padding-top:8px;">
+      <a href="/module/2" class="btn btn-outline">← AI Solution</a>
+      <a href="/module/4" class="btn btn-primary">Next: Implementation Plan →</a>
+    </div>
+  `;
+}
+loadModule();
+</script>
+{% endblock %}
